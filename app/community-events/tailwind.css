@@ -1,0 +1,10 @@
+@reference "../globals.css";
+
+/* Community Events page-specific Tailwind component styles */
+.community-events-page {
+  @apply flex min-h-full flex-col;
+}
+
+.community-events-page .event-principle-card {
+  @apply rounded-[24px] p-6;
+}

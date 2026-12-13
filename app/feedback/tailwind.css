@@ -1,0 +1,10 @@
+@reference "../globals.css";
+
+/* Feedback page-specific Tailwind component styles */
+.feedback-page {
+  @apply flex min-h-full flex-col;
+}
+
+.feedback-page .guideline-card {
+  @apply flex gap-3 rounded-2xl border border-[#e0eae2] bg-white p-4;
+}

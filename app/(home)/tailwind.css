@@ -1,0 +1,14 @@
+@reference "../globals.css";
+
+/* Home page-specific Tailwind component styles */
+.home-page {
+  @apply flex min-h-full flex-col;
+}
+
+.home-page .home-hero {
+  @apply relative isolate overflow-hidden bg-[#103f42] text-white;
+}
+
+.home-page .home-feature-card {
+  @apply rounded-[24px] border border-[#e4ece6] bg-white p-6 transition duration-300;
+}

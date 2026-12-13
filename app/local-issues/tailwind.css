@@ -1,0 +1,16 @@
+@reference "../globals.css";
+
+/* Local Issues page-specific Tailwind component styles */
+.local-issues-page {
+  @apply flex min-h-full flex-col;
+}
+
+.local-issues-page .issue-card {
+  @apply rounded-[26px] border border-[#e1eae3] bg-white p-6;
+}
+
+@media (min-width: 640px) {
+  .local-issues-page .issue-card {
+    @apply p-8;
+  }
+}

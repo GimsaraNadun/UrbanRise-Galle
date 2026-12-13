@@ -1,0 +1,10 @@
+@reference "../globals.css";
+
+/* Solutions page-specific Tailwind component styles */
+.solutions-page {
+  @apply flex min-h-full flex-col;
+}
+
+.solutions-page .pillar-card {
+  @apply rounded-[24px] border border-[#e4ece6] bg-white p-6 transition;
+}
