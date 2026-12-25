@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { signInAction, signUpAction } from "@/app/login/actions";
 import { ArrowRight, LoaderCircle, LockKeyhole, Mail, UserRound } from "lucide-react";
 
 type AuthMode = "signin" | "signup";
@@ -35,37 +35,25 @@ export default function AuthForm() {
     setSubmitting(true);
 
     try {
-      const supabase = createClient();
+      const result = mode === "signup"
+        ? await signUpAction({ displayName, email, password })
+        : await signInAction({ email, password });
 
-      if (mode === "signup") {
-        const { data, error } = await supabase.auth.signUp({
-          email: email.trim(),
-          password,
-          options: {
-            data: { display_name: displayName.trim() },
-          },
-        });
+      if (!result.ok) {
+        setErrorMessage(result.message);
+        return;
+      }
 
-        if (error) throw error;
-
-        if (data.session) {
-          router.push("/account");
-          router.refresh();
-          return;
-        }
-
-        setMessage(
-          "Your account was created. Check your email and confirm your address before signing in."
-        );
-      } else {
-        const { error } = await supabase.auth.signInWithPassword({
-          email: email.trim(),
-          password,
-        });
-
-        if (error) throw error;
-        router.push("/account");
+      if (result.redirectTo) {
+        router.replace(result.redirectTo);
         router.refresh();
+        return;
+      }
+
+      setMessage(result.message);
+      if (result.requiresEmailConfirmation) {
+        setMode("signin");
+        setPassword("");
       }
     } catch (error) {
       setErrorMessage(
@@ -100,11 +88,13 @@ export default function AuthForm() {
               <UserRound size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#8a9a93]" />
               <input
                 id="display-name"
+                name="displayName"
                 className="form-field !pl-10"
                 autoComplete="name"
                 value={displayName}
                 onChange={(event) => setDisplayName(event.target.value)}
                 maxLength={60}
+                minLength={2}
                 required
               />
             </div>
@@ -117,6 +107,7 @@ export default function AuthForm() {
             <Mail size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#8a9a93]" />
             <input
               id="email"
+              name="email"
               className="form-field !pl-10"
               type="email"
               autoComplete="email"
@@ -133,12 +124,14 @@ export default function AuthForm() {
             <LockKeyhole size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#8a9a93]" />
             <input
               id="password"
+              name="password"
               className="form-field !pl-10"
               type="password"
               autoComplete={mode === "signin" ? "current-password" : "new-password"}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               minLength={8}
+              maxLength={72}
               required
             />
           </div>

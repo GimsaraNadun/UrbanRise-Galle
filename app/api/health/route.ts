@@ -6,37 +6,25 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   try {
     const supabase = await createClient();
-
-    const { data, error } = await supabase
+    const { error } = await supabase
       .from("profiles")
-      .select("id")
-      .limit(1);
+      .select("id", { head: true, count: "exact" });
 
     if (error) {
       return NextResponse.json(
-        {
-          ok: false,
-          message: error.message,
-          code: error.code,
-          details: error.details,
-          hint: error.hint,
-        },
-        { status: 503 }
+        { ok: false, message: "Supabase was reached, but the profiles table could not be queried." },
+        { status: 503, headers: { "Cache-Control": "no-store" } }
       );
     }
 
-    return NextResponse.json({
-      ok: true,
-      message: "Supabase database connection is working.",
-    });
-  } catch (error) {
     return NextResponse.json(
-      {
-        ok: false,
-        message:
-          error instanceof Error ? error.message : "Unknown error",
-      },
-      { status: 500 }
+      { ok: true, message: "Supabase database connection is working." },
+      { headers: { "Cache-Control": "no-store" } }
+    );
+  } catch {
+    return NextResponse.json(
+      { ok: false, message: "Supabase is not configured. Check the .env.local values." },
+      { status: 500, headers: { "Cache-Control": "no-store" } }
     );
   }
 }

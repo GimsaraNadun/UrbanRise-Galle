@@ -24,6 +24,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 ::selection { background: #bfe9de; color: #103a3b; }
 
 .container-shell { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+.site-header-shell { width: 100%; max-width: none; margin-inline: 0; padding-inline: 20px; }
 .display-font { font-family: 'Manrope', 'DM Sans', sans-serif; letter-spacing: -0.045em; }
 .eyebrow { color: #087e79; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
 .section-heading { font-family: 'Manrope', sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.08; font-weight: 800; letter-spacing: -.05em; }
@@ -44,4 +45,5 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 @media (max-width: 640px) {
   .container-shell { width: min(100% - 28px, 1160px); }
+  .site-header-shell { padding-inline: 14px; }
 }
