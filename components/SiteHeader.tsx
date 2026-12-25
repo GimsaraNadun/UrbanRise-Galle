@@ -11,6 +11,7 @@ const links = [
   { href: "/solutions", label: "Solutions" },
   { href: "/community-events", label: "Community Events" },
   { href: "/feedback", label: "Feedback" },
+  { href: "/login", label: "Sign in" },
 ];
 
 export default function SiteHeader() {
